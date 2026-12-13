@@ -1,0 +1,41 @@
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+.stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    border-top: 3px solid var(--gold);
+}
+.stat-label {
+    color: var(--muted);
+    font-size: 13px;
+}
+.stat-value {
+    font-size: clamp(1.25rem, 2vw, 1.8rem);
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+.chart-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+.chart-container {
+    position: relative;
+    height: 280px;
+    min-width: 0;
+}
+.chart-container canvas {
+    max-width: 100%;
+}
+.recent-transactions {
+    margin-top: 20px;
+}

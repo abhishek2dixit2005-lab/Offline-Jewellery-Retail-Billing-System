@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Create Bill | Demo Billing</title>
+        <link rel="icon" href="/assets/images/favicon.svg" />
+        <link rel="stylesheet" href="/css/style.css" />
+        <link rel="stylesheet" href="/css/components.css" />
+        <link rel="stylesheet" href="/css/billing.css" />
+        <link rel="stylesheet" href="/css/tables.css" />
+        <link rel="stylesheet" href="/css/responsive.css" />
+    </head>
+    <body>
+        <div class="app-shell">
+            <aside id="sidebar"></aside>
+            <div class="main-content">
+                <header id="navbar"></header>
+                <main class="page-content">
+                    <div class="page-header">
+                        <div>
+                            <h1>Create Bill</h1>
+                            <p class="muted">Gold · Silver · Utensils</p>
+                        </div>
+                        <a class="btn btn-outline" href="/dashboard.html">Dashboard</a>
+                    </div>
+                    <p id="message" role="status">Checking session…</p>
+                    <form id="bill-form">
+                        <fieldset id="fields" disabled style="border: 0; padding: 0; min-width: 0">
+                            <div class="billing-layout">
+                                <div>
+                                    <section class="card">
+                                        <h2>Bill &amp; Customer Details</h2>
+                                        <div class="form-group">
+                                            <label for="date">Bill date</label
+                                            ><input id="date" type="date" required />
+                                        </div>
+                                        <p>
+                                            Next bill number (preview):
+                                            <strong id="number">—</strong>
+                                        </p>
+                                        <div class="form-group">
+                                            <label for="search">Find existing customer</label
+                                            ><input
+                                                id="search"
+                                                placeholder="Name or mobile"
+                                            /><button
+                                                type="button"
+                                                id="find"
+                                                class="btn btn-outline"
+                                            >
+                                                Search customers</button
+                                            ><select
+                                                id="customer-select"
+                                                aria-label="Select customer"
+                                            >
+                                                <option value="">New / walk-in customer</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="name">Customer name / ग्राहक</label
+                                            ><input id="name" maxlength="100" />
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="phone">Mobile</label
+                                            ><input id="phone" type="tel" maxlength="20" />
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="address">Address</label
+                                            ><textarea
+                                                id="address"
+                                                maxlength="250"
+                                                rows="2"
+                                            ></textarea>
+                                        </div>
+                                    </section>
+                                    <section class="card" style="margin-top: 16px">
+                                        <div class="page-header">
+                                            <h2>Bill Items</h2>
+                                            <button type="button" class="btn btn-primary" id="add">
+                                                + Add item
+                                            </button>
+                                        </div>
+                                        <p class="muted">
+                                            Rate per selected unit. Making charges are total per
+                                            line, not per gram.
+                                        </p>
+                                        <div id="items"></div>
+                                    </section>
+                                    <section class="card" style="margin-top: 16px">
+                                        <label for="remarks">Remarks</label
+                                        ><textarea id="remarks" maxlength="500" rows="2"></textarea>
+                                    </section>
+                                </div>
+                                <section class="card billing-summary">
+                                    <h2>Payment Summary</h2>
+                                    <div class="summary-row">
+                                        Subtotal <strong id="subtotal">—</strong>
+                                    </div>
+                                    <div class="summary-row">
+                                        Making charges <strong id="making">—</strong>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="discount">Discount (₹)</label
+                                        ><input id="discount" inputmode="decimal" value="0" />
+                                    </div>
+                                    <div class="summary-row summary-total">
+                                        Total <strong id="total">—</strong>
+                                    </div>
+                                    <div class="payment-fields">
+                                        <div class="form-group">
+                                            <label for="cash">Cash (₹)</label
+                                            ><input id="cash" inputmode="decimal" value="0" />
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="upi">UPI (₹)</label
+                                            ><input id="upi" inputmode="decimal" value="0" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="reference">UPI reference (optional)</label
+                                        ><input id="reference" maxlength="100" />
+                                    </div>
+                                    <div class="summary-row">
+                                        Received <strong id="paid">—</strong>
+                                    </div>
+                                    <div class="summary-row balance-due">
+                                        Udhar <strong id="balance">—</strong>
+                                    </div>
+                                    <p id="status">—</p>
+                                    <p id="validation" role="status" class="muted"></p>
+                                    <button
+                                        id="save"
+                                        type="submit"
+                                        class="btn btn-primary"
+                                        disabled
+                                    >
+                                        Save Bill</button
+                                    ><button id="reset" type="button" class="btn btn-outline">
+                                        Clear form
+                                    </button>
+                                </section>
+                            </div>
+                        </fieldset>
+                    </form>
+                    <section id="saved" class="card" hidden>
+                        <h2>Bill saved</h2>
+                        <p id="saved-number"></p>
+                        <p>Receipt printing will be available in Part 10.</p>
+                        <a id="receipt" class="btn btn-outline" hidden>Open receipt (Part 10)</a
+                        ><button id="new" type="button" class="btn btn-primary">
+                            Create another bill
+                        </button>
+                    </section>
+                </main>
+            </div>
+        </div>
+        <script type="module" src="/js/pages/billing.js"></script>
+    </body>
+</html>

@@ -1,0 +1,153 @@
+@page {
+    size: A4 portrait;
+    margin: 6mm;
+}
+
+@media print {
+    html,
+    body {
+        background: #fff !important;
+        color: #000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 8pt;
+        height: auto !important;
+    }
+
+    .no-print,
+    .receipt-toolbar,
+    .navbar,
+    .sidebar,
+    .sidebar-overlay,
+    .toast-container,
+    dialog {
+        display: none !important;
+    }
+
+    .main-content,
+    .page-content,
+    #receipt {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    .receipt-sheet {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        break-after: auto;
+        break-inside: auto;
+    }
+
+    .receipt-copy {
+        color: #000;
+        font-size: 8pt !important;
+        line-height: 1.1 !important;
+        padding: 1mm !important;
+        break-inside: avoid;
+    }
+
+    .receipt-copy p {
+        margin: 0.5mm 0 !important;
+    }
+
+    .receipt-header {
+        padding-bottom: 0.5mm !important;
+    }
+
+    .receipt-header h1 {
+        font-size: 13pt !important;
+        line-height: 1.1 !important;
+        margin: 0 !important;
+    }
+
+    .receipt-header h2 {
+        font-size: 9pt !important;
+        margin: 0.5mm 0 !important;
+    }
+
+    .receipt-header .receipt-logo {
+        width: 10mm !important;
+        height: 7mm !important;
+        margin: 0 auto 0.5mm !important;
+    }
+
+    .receipt-meta {
+        gap: 0.5mm !important;
+        padding: 1mm 0 !important;
+    }
+
+    .receipt-table {
+        width: 100% !important;
+        font-size: 8pt !important;
+        border-collapse: collapse;
+    }
+
+    .receipt-table th,
+    .receipt-table td {
+        padding: 0.7mm !important;
+        color: #000 !important;
+        background: #fff !important;
+    }
+
+    .receipt-table thead {
+        display: table-header-group;
+    }
+
+    .receipt-table tr {
+        break-inside: avoid;
+    }
+
+    .receipt-pair {
+        padding: 0.2mm 0 !important;
+    }
+
+    .receipt-signatures {
+        margin-top: 3mm !important;
+        font-size: 8pt !important;
+    }
+
+    .receipt-footer {
+        margin-top: 0.5mm !important;
+    }
+
+    .cut-line {
+        display: block;
+        border: 0;
+        border-top: 1px dashed #555;
+        margin: 3mm 0 !important;
+    }
+
+    .receipt-header,
+    .receipt-meta,
+    .receipt-totals,
+    .receipt-signatures,
+    .receipt-footer {
+        break-inside: avoid;
+    }
+
+    .long-receipt .receipt-copy {
+        break-inside: auto;
+    }
+
+    .long-receipt .receipt-copy + .cut-line {
+        display: none;
+    }
+
+    .long-receipt .receipt-copy:last-child {
+        break-before: page;
+    }
+
+    .receipt-sheet * {
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+
+    .receipt-copy img {
+        filter: grayscale(1);
+    }
+}

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Udhar Khata | Demo</title>
+        <link rel="icon" href="/assets/images/favicon.svg" />
+        <link rel="stylesheet" href="/css/style.css" />
+        <link rel="stylesheet" href="/css/components.css" />
+        <link rel="stylesheet" href="/css/tables.css" />
+        <link rel="stylesheet" href="/css/responsive.css" />
+    </head>
+    <body>
+        <div class="app-shell">
+            <aside id="sidebar"></aside>
+            <div class="main-content">
+                <header id="navbar"></header>
+                <main class="page-content">
+                    <h1>Udhar Khata / उधार खाता</h1>
+                    <p id="message" role="status">Checking session…</p>
+                    <section class="card">
+                        <h2>Total outstanding</h2>
+                        <strong id="total">—</strong>
+                        <form id="filters" class="table-toolbar">
+                            <label
+                                >Search
+                                <input
+                                    id="search"
+                                    placeholder="Customer / mobile / bill number" /></label
+                            ><button class="btn btn-primary">Search</button>
+                        </form>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Bill</th>
+                                        <th>Customer</th>
+                                        <th>Total</th>
+                                        <th>Paid</th>
+                                        <th>Due</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="rows"></tbody>
+                            </table>
+                        </div>
+                        <button id="prev" disabled>Previous</button> <span id="page"></span>
+                        <button id="next" disabled>Next</button>
+                    </section>
+                    <section class="card" id="collection" hidden>
+                        <h2>Receive payment / उधार जमा</h2>
+                        <p id="selected"></p>
+                        <form id="payment-form">
+                            <fieldset id="fields">
+                                <label>Date <input id="date" type="date" required /></label
+                                ><label
+                                    >Cash (₹)
+                                    <input
+                                        id="cash"
+                                        inputmode="decimal"
+                                        value="0"
+                                        required /></label
+                                ><label
+                                    >UPI (₹)
+                                    <input id="upi" inputmode="decimal" value="0" required /></label
+                                ><label
+                                    >UPI reference <input id="reference" maxlength="100" /></label
+                                ><label
+                                    >Remarks <textarea id="remarks" maxlength="500"></textarea>
+                                </label>
+                            </fieldset>
+                            <p id="balance"></p>
+                            <button id="save" class="btn btn-primary">Receive payment</button>
+                            <button type="button" id="close" class="btn btn-outline">Close</button>
+                        </form>
+                    </section>
+                    <section class="card" id="saved-payment" hidden>
+                        <h2>Payment saved</h2>
+                        <p id="saved-message"></p>
+                        <a class="btn btn-primary" id="receipt-link">View / Print / Save PDF</a>
+                    </section>
+                    <section class="card">
+                        <h2>Udhar Payment History / उधार जमा इतिहास</h2>
+                        <p>Total received (matching search): <strong id="received">—</strong></p>
+                        <form id="history-filter" class="table-toolbar">
+                            <input
+                                id="history-search"
+                                placeholder="Customer / mobile / bill / receipt"
+                            /><label>From <input id="history-from" type="date" /></label
+                            ><label>To <input id="history-to" type="date" /></label
+                            ><button class="btn btn-primary">Search</button
+                            ><button type="reset" class="btn btn-outline">Clear</button
+                            ><button type="button" id="history-export" class="btn btn-outline">
+                                Export page CSV
+                            </button>
+                        </form>
+                        <p id="history-message"></p>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Receipt</th>
+                                        <th>Date</th>
+                                        <th>Recorded (IST)</th>
+                                        <th>Bill</th>
+                                        <th>Customer</th>
+                                        <th>Cash</th>
+                                        <th>UPI</th>
+                                        <th>Received</th>
+                                        <th>Previous due</th>
+                                        <th>Balance after</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="payments"></tbody>
+                            </table>
+                        </div>
+                        <button id="history-prev" type="button">Previous</button>
+                        <span id="history-page"></span>
+                        <button id="history-next" type="button">Next</button>
+                    </section>
+                    <section class="card" id="settled-ledger"></section>
+                </main>
+            </div>
+        </div>
+        <script type="module" src="/js/pages/udhar.js"></script>
+    </body>
+</html>

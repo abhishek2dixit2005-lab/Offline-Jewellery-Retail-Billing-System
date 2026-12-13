@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Payment Receipt | Demo</title>
+        <link rel="icon" href="/assets/images/favicon.svg" />
+        <link rel="stylesheet" href="/css/style.css" />
+        <link rel="stylesheet" href="/css/components.css" />
+        <link rel="stylesheet" href="/css/receipt.css" />
+        <link rel="stylesheet" href="/css/print.css" />
+    </head>
+    <body class="receipt-page">
+        <nav class="receipt-toolbar no-print">
+            <a class="btn btn-outline" href="/udhar.html">Udhar Khata</a
+            ><a class="btn btn-outline" href="/history.html">Bill History</a
+            ><a class="btn btn-outline" href="/dashboard.html">Dashboard</a
+            ><button class="btn btn-primary" id="print" disabled>Print / Save as PDF</button
+            ><button class="btn btn-outline" id="reload">Reload</button>
+        </nav>
+        <p class="no-print receipt-message" id="message" role="status">Loading saved payment…</p>
+        <main id="receipt"></main>
+        <script type="module" src="/js/pages/payment-receipt.js"></script>
+    </body>
+</html>

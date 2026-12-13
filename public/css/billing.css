@@ -1,0 +1,44 @@
+.billing-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+.billing-summary {
+    position: sticky;
+    top: 85px;
+}
+.bill-items input,
+.bill-items select {
+    min-width: 90px;
+    padding: 8px;
+}
+.bill-items .item-name {
+    min-width: 150px;
+}
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    font-variant-numeric: tabular-nums;
+}
+.summary-total {
+    font-size: 1.3rem;
+    font-weight: 750;
+    color: var(--navy);
+}
+.balance-due {
+    color: var(--danger);
+    font-weight: 700;
+}
+.payment-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.billing-summary .btn {
+    width: 100%;
+    margin-top: 12px;
+}

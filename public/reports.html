@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Reports | Demo</title>
+        <link rel="icon" href="/assets/images/favicon.svg" />
+        <link rel="stylesheet" href="/css/style.css" />
+        <link rel="stylesheet" href="/css/components.css" />
+        <link rel="stylesheet" href="/css/tables.css" />
+        <link rel="stylesheet" href="/css/responsive.css" />
+    </head>
+    <body>
+        <div class="app-shell">
+            <aside id="sidebar"></aside>
+            <div class="main-content">
+                <header id="navbar"></header>
+                <main class="page-content">
+                    <h1>Business Reports / व्यापार रिपोर्ट</h1>
+                    <p id="message" role="status">Checking session…</p>
+                    <section class="card">
+                        <form id="filters">
+                            <label>From <input type="date" id="from" required /></label
+                            ><label>To <input type="date" id="to" required /></label
+                            ><button class="btn btn-primary" id="load" disabled>
+                                Generate report
+                            </button>
+                            <button type="button" id="today" disabled>Today</button>
+                            <button type="button" id="month" disabled>This month</button>
+                        </form>
+                    </section>
+                    <section class="card">
+                        <h2>Sales and collections</h2>
+                        <p>
+                            Sales by bill date; collections by payment date. Outstanding is current,
+                            not historical.
+                        </p>
+                        <div class="table-wrap">
+                            <table>
+                                <tbody id="summary"></tbody>
+                            </table>
+                        </div>
+                        <button id="export" disabled>Export displayed report CSV</button>
+                    </section>
+                    <section class="card">
+                        <h2>Category sales</h2>
+                        <p>
+                            Category amounts may be before bill-level discounts, depending on the
+                            backend report.
+                        </p>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Category</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="categories"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+        <script type="module" src="/js/pages/reports.js"></script>
+    </body>
+</html>

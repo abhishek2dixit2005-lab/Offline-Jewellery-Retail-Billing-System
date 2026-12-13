@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Settings | Demo</title>
+        <link rel="icon" href="/assets/images/favicon.svg" />
+        <link rel="stylesheet" href="/css/style.css" />
+        <link rel="stylesheet" href="/css/components.css" />
+        <link rel="stylesheet" href="/css/tables.css" />
+        <link rel="stylesheet" href="/css/responsive.css" />
+    </head>
+    <body>
+        <div class="app-shell">
+            <aside id="sidebar"></aside>
+            <div class="main-content">
+                <header id="navbar"></header>
+                <main class="page-content">
+                    <h1>Shop Settings / दुकान की जानकारी</h1>
+                    <p id="message" role="status">Checking session…</p>
+                    <section class="card">
+                        <h2>Shop profile</h2>
+                        <p>Changes apply to new bills. Existing bill snapshots remain unchanged.</p>
+                        <form id="shop-form">
+                            <fieldset id="fields" disabled>
+                                <label>Shop name <input id="name" required maxlength="150" /></label
+                                ><label
+                                    >Hindi shop name <input id="hindiName" maxlength="150" /></label
+                                ><label
+                                    >Owner name <input id="owner" required maxlength="100" /></label
+                                ><label
+                                    >Mobile number
+                                    <input id="phone" required maxlength="30" /></label
+                                ><label
+                                    >Secondary mobile number
+                                    <input id="secondaryPhone" maxlength="30" type="tel" /></label
+                                ><label
+                                    >Address
+                                    <textarea
+                                        id="address"
+                                        required
+                                        maxlength="250"
+                                    ></textarea></label
+                                ><label
+                                    >Receipt footer
+                                    <input id="receiptFooter" maxlength="200" /></label
+                                ><label
+                                    >Hindi receipt footer
+                                    <input id="receiptFooterHindi" maxlength="200" /></label
+                                ><label
+                                    ><input type="checkbox" id="gstEnabled" disabled /> GST
+                                    disabled</label
+                                ><input type="hidden" id="gstin" />
+                            </fieldset>
+                            <button class="btn btn-primary" id="save" disabled>
+                                Save shop details
+                            </button>
+                        </form>
+                    </section>
+                    <section class="card">
+                        <h2>Backup &amp; Recovery Center</h2>
+                        <p>
+                            Keep a copy on a separate drive. Backups contain confidential customer
+                            and account data. Daily backup runs while the server is running. For
+                            recovery, stop the server and use the separate recovery utility.
+                        </p>
+                        <button id="backup" class="btn btn-primary" disabled>Create backup</button>
+                        <button id="refresh" disabled>Refresh backup list</button>
+                        <p id="backup-message" role="status"></p>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>File</th>
+                                        <th>Created</th>
+                                        <th>Size (bytes)</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="backups"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                    <section class="card">
+                        <h2>Reset Business Data — Testing only</h2>
+                        <p>
+                            Deletes ALL bills, payments and customers, including real records. Keeps
+                            admin and shop settings. A verified backup is created first. Bill and
+                            payment numbers restart. Close other billing tabs before resetting.
+                        </p>
+                        <form id="reset-business">
+                            <fieldset id="reset-fields" disabled>
+                                <label
+                                    >Admin password
+                                    <input
+                                        id="reset-password"
+                                        type="password"
+                                        autocomplete="current-password"
+                                        required
+                                        maxlength="128" /></label
+                                ><label
+                                    >Type RESET
+                                    <input id="reset-confirm" required autocomplete="off" /></label
+                                ><label
+                                    ><input type="checkbox" id="reset-testing" required /> All
+                                    existing records are test data only.</label
+                                ><button type="submit" class="btn btn-outline">
+                                    Reset All Business Data
+                                </button>
+                            </fieldset>
+                        </form>
+                        <p id="reset-message" role="status"></p>
+                    </section>
+                </main>
+            </div>
+        </div>
+        <script type="module" src="/js/pages/settings.js"></script>
+    </body>
+</html>

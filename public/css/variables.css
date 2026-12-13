@@ -1,0 +1,18 @@
+:root {
+    --navy: #101b2d;
+    --navy-light: #24364e;
+    --gold: #d4af37;
+    --gold-light: #f3e5b5;
+    --bg: #f8fafc;
+    --white: #fff;
+    --text: #172438;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #15803d;
+    --danger: #dc2626;
+    --warning: #b45309;
+    --radius: 10px;
+    --shadow: 0 4px 18px #101b2d0d;
+    --sidebar-width: 180px;
+    --font: system-ui, "Nirmala UI", sans-serif;
+}

@@ -1,0 +1,6 @@
+public/assets/vendor/
+package-lock.json
+node_modules/
+data/
+backups/
+exports/

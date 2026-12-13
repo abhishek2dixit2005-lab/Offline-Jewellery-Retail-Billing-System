@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Dashboard | Demo Billing</title>
+        <link rel="icon" href="/assets/images/favicon.svg" />
+        <link rel="stylesheet" href="/css/style.css" />
+        <link rel="stylesheet" href="/css/components.css" />
+        <link rel="stylesheet" href="/css/dashboard.css" />
+        <link rel="stylesheet" href="/css/tables.css" />
+        <link rel="stylesheet" href="/css/responsive.css" />
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+        <div class="app-shell">
+            <aside id="sidebar"></aside>
+            <div class="main-content">
+                <header id="navbar"></header>
+                <main id="main" class="page-content">
+                    <div class="page-header">
+                        <div>
+                            <h1>Business Overview</h1>
+                            <p class="muted" id="dashboard-date">Loading…</p>
+                        </div>
+                        <div class="actions">
+                            <button class="btn btn-outline" id="refresh" type="button">
+                                Refresh</button
+                            ><a class="btn btn-primary" href="/billing.html">+ New Bill</a>
+                        </div>
+                    </div>
+                    <p id="dashboard-status" role="status" class="muted">Loading business data…</p>
+                    <section class="stats-grid" aria-label="Business statistics">
+                        <article class="stat-card">
+                            <p class="stat-label">Today’s Sales</p>
+                            <div class="stat-value" id="sales">—</div>
+                        </article>
+                        <article class="stat-card">
+                            <p class="stat-label">Cash Received Today</p>
+                            <div class="stat-value" id="cash">—</div>
+                        </article>
+                        <article class="stat-card">
+                            <p class="stat-label">UPI Received Today</p>
+                            <div class="stat-value" id="upi">—</div>
+                        </article>
+                        <article class="stat-card">
+                            <p class="stat-label">Total Pending Udhar</p>
+                            <div class="stat-value" id="due">—</div>
+                        </article>
+                        <article class="stat-card">
+                            <p class="stat-label">This Month’s Sales</p>
+                            <div class="stat-value" id="month">—</div>
+                        </article>
+                        <article class="stat-card">
+                            <p class="stat-label">Customers</p>
+                            <div class="stat-value" id="customers">—</div>
+                        </article>
+                    </section>
+                    <section class="chart-grid">
+                        <article class="card">
+                            <h2>Weekly Sales</h2>
+                            <div class="chart-container">
+                                <canvas
+                                    id="weekly"
+                                    role="img"
+                                    aria-label="Weekly sales chart"
+                                ></canvas>
+                            </div>
+                            <p id="weekly-note" class="muted"></p>
+                        </article>
+                        <article class="card">
+                            <h2>Category Sales</h2>
+                            <div class="chart-container">
+                                <canvas
+                                    id="category"
+                                    role="img"
+                                    aria-label="Category sales chart"
+                                ></canvas>
+                            </div>
+                            <p id="category-note" class="muted"></p>
+                        </article>
+                    </section>
+                    <section class="card recent-transactions">
+                        <div class="page-header">
+                            <h2>Recent Transactions</h2>
+                            <a class="btn btn-outline" href="/history.html">View history</a>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Bill number</th>
+                                        <th>Date</th>
+                                        <th>Customer</th>
+                                        <th class="numeric">Total</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent">
+                                    <tr>
+                                        <td colspan="5">Loading…</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                    <section class="card recent-transactions">
+                        <h2>Quick Actions</h2>
+                        <div class="actions">
+                            <a class="btn btn-primary" href="/billing.html">Create Bill</a
+                            ><a class="btn btn-outline" href="/customers.html">Customers</a
+                            ><a class="btn btn-outline" href="/udhar.html">Udhar Khata</a
+                            ><a class="btn btn-outline" href="/reports.html">Reports</a>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+        <script src="/assets/vendor/chart.umd.js"></script>
+        <script type="module" src="/js/pages/dashboard.js"></script>
+    </body>
+</html>
